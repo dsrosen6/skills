@@ -1,0 +1,15 @@
+{
+  "name": "dsrosen6",
+  "description": "Claude Code plugins, one a tool.",
+  "owner": {
+    "name": "Danny Rosenthal",
+    "url": "https://github.com/dsrosen6"
+  },
+  "plugins": [
+    {
+      "name": "cook",
+      "description": "Build ready issues unattended: a skill plans the run, a runner builds one issue a fresh session, each in its own worktree, and lands what passes the repo's check on a cook branch for the maintainer to review.",
+      "source": "./plugins/cook"
+    }
+  ]
+}
