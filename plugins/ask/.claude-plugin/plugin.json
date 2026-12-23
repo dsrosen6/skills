@@ -1,0 +1,9 @@
+{
+  "name": "ask",
+  "description": "/ask marks a message as a question for discussion only: Claude answers it, reading whatever it needs, and changes nothing and starts no work as a result.",
+  "license": "MIT",
+  "author": {
+    "name": "Danny Rosenthal",
+    "url": "https://github.com/dsrosen6"
+  }
+}

@@ -10,6 +10,11 @@
       "name": "cook",
       "description": "Build ready issues unattended: a skill plans the run, a runner builds one issue a fresh session, each in its own worktree, and lands what passes the repo's check on a cook branch for the maintainer to review.",
       "source": "./plugins/cook"
+    },
+    {
+      "name": "ask",
+      "description": "Marks a message as a question for discussion only: Claude answers it, reading whatever it needs, and changes nothing and starts no work as a result.",
+      "source": "./plugins/ask"
     }
   ]
 }
