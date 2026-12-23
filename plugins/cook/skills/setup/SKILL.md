@@ -16,7 +16,7 @@ Read `${CLAUDE_PLUGIN_ROOT}/prompts/prompt.md` and `back.md` beside it once, to 
 
 ## Steps
 
-1. **Check the machine.** The runner needs Linux with `git`, `jq`, `flock`, `timeout` and `claude`, and `gh` signed in when the issues are on GitHub. Say what is missing and go on: the files can be written without them.
+1. **Check the machine.** The runner needs Linux or macOS with bash 4.4 or later, `git`, `jq`, `flock`, GNU `timeout` and `claude`, and `gh` signed in when the issues are on GitHub. A Mac gets the missing ones from Homebrew (`brew install bash coreutils flock jq`, with that `bash` first on `PATH`). Say what is missing and go on: the files can be written without them.
 
 2. **Read what the repo says about itself**: `CLAUDE.md` or `AGENTS.md` and the docs it points to; `docs/agents/issue-tracker.md` and `docs/agents/triage-labels.md` where they exist; the Makefile or task file, the CI workflows, and the package files (`package.json`, `go.mod`, `Cargo.toml`, `pyproject.toml` and the like). If `.claude/cook/config.sh` or `rules.md` is there already, read it: this is then an update, and what it says stands unless the repo now says otherwise.
 

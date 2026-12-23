@@ -45,8 +45,11 @@ Everything it did is in `.claude/cook/runs/<cook branch>/` of the main checkout:
 
 ## What it needs
 
-- **Linux.** The runner uses `flock` and `timeout`, which macOS doesn't ship.
-- `bash`, `git`, `jq` and `claude` (Claude Code, signed in, with a version that has auto permission mode).
+- **Linux or macOS.** The runner is a bash script that uses `flock` and GNU `timeout`.
+  - Linux has both. It is the system the runner was written and tested on.
+  - macOS has neither, and ships a bash too old for it: `brew install bash coreutils flock jq`, with Homebrew's `bash` first on `PATH`. The runner checks for each and says what is missing. It has not yet been run on a Mac.
+  - Windows: inside WSL2, which is Linux, with the repo in the WSL filesystem. Not natively.
+- `bash` 4.4 or later, `git`, `jq` and `claude` (Claude Code, signed in, with a version that has auto permission mode).
 - `gh`, signed in, when the issues are on GitHub.
 - A repo with a check worth trusting: an unattended build is only as good as the tests that gate it.
 

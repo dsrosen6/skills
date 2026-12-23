@@ -41,6 +41,10 @@ set -euo pipefail
 die() { echo "cook: $*" >&2; exit 1; }
 usage() { sed -n '2,8p' "${BASH_SOURCE[0]}" | cut -c3- >&2; exit 2; }
 
+# macOS ships bash 3.2, which lacks what this uses.
+((BASH_VERSINFO[0] > 4 || (BASH_VERSINFO[0] == 4 && BASH_VERSINFO[1] >= 4))) ||
+	die "bash 4.4 or later is needed, and this is $BASH_VERSION (on macOS: brew install bash, and have it first on PATH)"
+
 dry=0 model=
 while [[ ${1:-} == --* ]]; do
 	case $1 in
@@ -53,8 +57,13 @@ while [[ ${1:-} == --* ]]; do
 done
 [[ $# -gt 0 ]] || usage
 
-for tool in git jq flock timeout claude; do
-	command -v "$tool" >/dev/null || die "$tool isn't installed"
+# GNU timeout, which Homebrew's coreutils has under one of two names.
+timeout=timeout
+command -v timeout >/dev/null || timeout=gtimeout
+hint=
+[[ $(uname) != Darwin ]] || hint=" (on macOS: brew install coreutils flock jq)"
+for tool in git jq flock "$timeout" claude; do
+	command -v "$tool" >/dev/null || die "${tool/#gtimeout/timeout} isn't installed$hint"
 done
 for n in "$@"; do
 	if [[ ! $n =~ ^[A-Za-z0-9._-]+$ || $n == -* ]] || ! git check-ref-format "refs/heads/issue-$n"; then
@@ -176,7 +185,7 @@ ask() { # dir out prompt [sid]
 	local dir=$1 out=$2 prompt=$3 sid=${4:-} args rc=0
 	mapfile -t args < <(claude_args)
 	[[ -z $sid ]] || args+=(--resume "$sid")
-	(cd "$dir" && timeout "$TIMEOUT" claude -p "$prompt" "${args[@]}" </dev/null >"$out" 2>"$out.err") || rc=$?
+	(cd "$dir" && "$timeout" "$TIMEOUT" claude -p "$prompt" "${args[@]}" </dev/null >"$out" 2>"$out.err") || rc=$?
 	[[ $rc -ne 124 ]] || return 1
 	[[ $(jq -r '.subtype // ""' "$out" 2>/dev/null) != error_max* ]] || return 1
 	[[ $rc -eq 0 && $(jq -r '.is_error' "$out" 2>/dev/null) == false ]] || return 2
@@ -231,7 +240,7 @@ check() { # wt log
 		{ echo "The worktree has changes that aren't committed:"; git -C "$wt" status --short; } >"$log"
 		return 1
 	fi
-	(cd "$wt" && timeout "$GATE_TIMEOUT" bash -c gate) >"$log" 2>&1
+	(cd "$wt" && "$timeout" "$GATE_TIMEOUT" bash -c gate) >"$log" 2>&1
 }
 
 # build builds issue n and lands it on the cook branch. On failure it leaves
@@ -361,7 +370,7 @@ if [[ $(tip) != "$(git -C "$main" rev-parse "$BASE")" && $(tip) != "$(cat "$run/
 	try=0
 	while :; do
 		log="logs/final/check.$try.txt"
-		if (cd "$cook_wt" && timeout "$GATE_TIMEOUT" bash -c final) >"$run/$log" 2>&1; then
+		if (cd "$cook_wt" && "$timeout" "$GATE_TIMEOUT" bash -c final) >"$run/$log" 2>&1; then
 			tip >"$run/final-passed"
 			say "- final check passed on $(git -C "$cook_wt" rev-parse --short HEAD)"
 			break
