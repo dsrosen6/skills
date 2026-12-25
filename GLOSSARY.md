@@ -29,7 +29,7 @@ An action a job is blocked from taking, whatever its instructions or an issue sa
 _Avoid_: Rule, guideline, guardrail
 
 **Lift**:
-To let the runner do something for a job that a hard limit otherwise refuses, such as merging. Only a person lifts a limit.
+To let the runner do something for a job that a hard limit otherwise refuses, such as changing CI workflow files. Only a person lifts a limit.
 _Avoid_: Override, disable, allow
 
 **Grant**:
