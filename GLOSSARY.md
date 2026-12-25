@@ -16,6 +16,14 @@ _Avoid_: Build job, pipeline
 A job whose work is described almost entirely by its own instructions, for anything an issue job doesn't fit.
 _Avoid_: Custom job, generic job, script
 
+**Ready**:
+The mark a person with write access puts on an issue so that scheduled runs may build it. It accepts the issue's text as it stands at that moment.
+_Avoid_: Approved (see approved copy), triaged, queued
+
+**Waiting**:
+The mark the runner puts on an issue or pull request that can't go on without a person.
+_Avoid_: Blocked (an issue held back by another issue), stuck, needs info
+
 **Approved copy**:
 The version of a job that a person has accepted and that the runner carries out. The committed version may differ from it until a person applies the change.
 _Avoid_: Installed job, deployed job, cache
