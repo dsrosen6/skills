@@ -52,6 +52,10 @@ _Avoid_: Run, batch, pass, tick
 One run that continues a pull request the runner has already opened, because a maintainer commented, it has a conflict, or a person started it.
 _Avoid_: Fix round (which happens within a run), rework, revision
 
+**Unfinished work**:
+Changes a run made that never reached a pull request, because the run failed, was cancelled or gave up. They exist only on the server.
+_Avoid_: Leftovers, failed build (only one kind), draft
+
 **Broken**:
 The state of a job that can't work until a person fixes something other than an issue or pull request, such as an expired sign-in.
 _Avoid_: Failed (one run can fail in a job that works), waiting, down
