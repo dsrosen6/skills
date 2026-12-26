@@ -52,6 +52,14 @@ _Avoid_: Run, batch, pass, tick
 One run that continues a pull request the runner has already opened, because a maintainer commented, it has a conflict, or a person started it.
 _Avoid_: Fix round (which happens within a run), rework, revision
 
+**Broken**:
+The state of a job that can't work until a person fixes something other than an issue or pull request, such as an expired sign-in.
+_Avoid_: Failed (one run can fail in a job that works), waiting, down
+
+**Paused**:
+The state of a job whose scheduled runs a person has turned off. Runs can still be started by hand.
+_Avoid_: Stopped (which happens to one run), disabled, off
+
 **Hard limit**:
 An action a job is blocked from taking, whatever its instructions or an issue say. A person may lift one for a job; a job never changes its own.
 _Avoid_: Rule, guideline, guardrail
