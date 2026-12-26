@@ -32,6 +32,14 @@ _Avoid_: Installed job, deployed job, cache
 The shared program that carries out a job. It is the same for every repo, and it is not a Claude session.
 _Avoid_: Driver, orchestrator, daemon
 
+**Finding**:
+One thing the reviewer says is wrong with built work, marked must fix or minor. Only a must-fix finding sends the work back.
+_Avoid_: Comment, issue (a GitHub issue), nit
+
+**Fix round**:
+One return of built work to the builder to deal with must-fix findings, followed by the checks and a new review.
+_Avoid_: Iteration, retry (another try after a crash or a failed check), review cycle
+
 **Hard limit**:
 An action a job is blocked from taking, whatever its instructions or an issue say. A person may lift one for a job; a job never changes its own.
 _Avoid_: Rule, guideline, guardrail
