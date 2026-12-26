@@ -40,6 +40,14 @@ _Avoid_: Comment, issue (a GitHub issue), nit
 One return of built work to the builder to deal with must-fix findings, followed by the checks and a new review.
 _Avoid_: Iteration, retry (another try after a crash or a failed check), review cycle
 
+**Run**:
+One issue or one pull request, taken by the runner from start to finish. It begins within a shift or by hand.
+_Avoid_: Session (a run has several), build (only one kind of run), cycle
+
+**Shift**:
+Everything one start time of a job's schedule sets off: one run after another, until nothing is left or the job has to hold back.
+_Avoid_: Run, batch, pass, tick
+
 **Follow-up**:
 One run that continues a pull request the runner has already opened, because a maintainer commented, it has a conflict, or a person started it.
 _Avoid_: Fix round (which happens within a run), rework, revision
