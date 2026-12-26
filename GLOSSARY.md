@@ -40,6 +40,10 @@ _Avoid_: Comment, issue (a GitHub issue), nit
 One return of built work to the builder to deal with must-fix findings, followed by the checks and a new review.
 _Avoid_: Iteration, retry (another try after a crash or a failed check), review cycle
 
+**Follow-up**:
+One run that continues a pull request the runner has already opened, because a maintainer commented, it has a conflict, or a person started it.
+_Avoid_: Fix round (which happens within a run), rework, revision
+
 **Hard limit**:
 An action a job is blocked from taking, whatever its instructions or an issue say. A person may lift one for a job; a job never changes its own.
 _Avoid_: Rule, guideline, guardrail
