@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Setup conversation prototype</title>
+<meta name="claude:search" content="A rough script of a setup conversation in a terminal, between a setup skill and a person, for two different repos. The reader scrolls through each message and reply, with short notes beside them on what was looked up and what was asked. Black, white and mint transcript page; also called a dialogue mock-up or conversation walkthrough.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0c0b);--ink:light-dark(#0b0c0b,#ecf5ef);--soft:light-dark(#5a605c,#9aa69f);--mint:light-dark(#b8f5d0,#1d5a3a);--line:light-dark(#0b0c0b,#ecf5ef);--code:light-dark(#f1f3f1,#191c1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.in{max-width:1080px;margin:auto}
+header{background:var(--mint)}
+h1{font:700 clamp(32px,5vw,50px)/1.05 "Space Grotesk",sans-serif;margin:0 0 14px;max-width:18ch}
+h2{font:700 24px/1.15 "Space Grotesk",sans-serif;margin:0 0 14px}
+p{margin:0 0 12px;max-width:68ch}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.tabs button{font:600 16px Inter,sans-serif;min-height:44px;padding:8px 18px;border:2px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.count{font-weight:600}
+section{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:8px 36px;padding:30px 0;border-top:2px solid var(--line)}
+section h2{grid-column:1/-1}
+aside{font-size:14px;color:var(--soft)}
+aside p{margin:0 0 10px}
+.me{background:var(--mint);padding:10px 14px;margin:14px 0 18px;font:600 15px/1.5 "JetBrains Mono",monospace;width:fit-content;max-width:100%;overflow-wrap:anywhere}
+.me small{display:block;font:400 13px/1.4 Inter,sans-serif}
+ul,ol{margin:0 0 12px;padding-left:22px;max-width:68ch}li{margin:0 0 5px}
+pre{overflow-x:auto;white-space:pre-wrap;background:var(--code);padding:12px 14px;margin:0 0 14px;font:13px/1.55 "JetBrains Mono",monospace}
+code{font:.88em "JetBrains Mono",monospace;background:var(--code);padding:1px 4px;overflow-wrap:anywhere}
+pre code{background:none;padding:0;font:inherit}
+[hidden]{display:none}
+@media(max-width:760px){section{grid-template-columns:minmax(0,1fr)}aside{border-top:1px solid var(--soft);padding-top:10px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+<h1>What running setup would feel like</h1>
+<p>A rough script, updated once after it was read on 2026-12-27. Not a design. Plain text is what setup says. Mint blocks are what the person types. Notes at the side say why a step is there.</p>
+<p>The repo facts are real unless a note calls them samples. The runner doesn't exist yet, so everything it reports is made up.</p>
+<div class="tabs" role="tablist"><button id="tab-service" role="tab" aria-controls="service">The private service</button><button id="tab-todomux" role="tab" aria-controls="todomux">todomux, for contrast</button></div>
+</div></header>
+<main class="band"><div class="in">
+<div id="service" role="tabpanel" aria-labelledby="tab-service"></div>
+<div id="todomux" role="tabpanel" aria-labelledby="tab-todomux" hidden></div>
+</div></main>
+<script>
+{
+// Kinds of reply: know = only the person could answer; ok = approving something shown; do = done outside the conversation.
+const label={know:"Only a person knows this",ok:"Approval",do:"Done outside the conversation"};
+const service=[
+["Starting",[
+["me","/let-him-cook:setup"],
+["it",`This sets up a job on this server that turns ready issues into pull requests. You merge them. It never does.
+
+I'll read the repo first and ask only what I can't look up. Nothing is written, installed or pushed until you've said yes to it. Later you'll type a command or two in a terminal of your own, and then we'll watch one real issue get built. The schedule stays off until you turn it on.
+
+This version handles one repo on each server.`]],
+"There is no question here. Setup starts reading right away."],
+["What setup found",[
+["it",`Here's what I found. Tell me if anything is wrong.
+
+- **How changes land:** you push straight to \`main\` (\`CLAUDE.md\`, and all five commits). That can stay. If a push conflicts with an open pull request, the job fixes the pull request. If a push breaks the checks, new issues wait until they pass.
+- **Checks:** the three in \`CLAUDE.md\`: format, \`go vet ./...\` and \`go test ./...\`. They passed just now, in one second. The format command in your docs lists bad files but never fails, so the job uses \`test -z "$(gofmt -l .)"\`.
+- **Tools:** Go 1.27, installed for every user on the server.
+- **Internet:** \`proxy.golang.org\` and \`sum.golang.org\`, for Go modules.
+- **Issues:** turned on, none yet. No labels for ready, in progress or waiting. Nothing assigns pull requests by itself.
+- **Branch rules:** your GitHub plan has none for private repos. The runner holds the limits by itself.
+- **Server:** systemd 259. Your timers already run while you're logged out.
+
+Is that right?`],
+["me","yes","ok"]],
+"Seven facts, one reply. All of it was looked up.|The format command is a real catch: `gofmt -l` exits with success even when it lists files. Setup runs every check once and corrects one that can't fail."],
+["Clash 1 of 2: steps a build can't do",[
+["it",`Two things in your docs would get in the job's way.
+
+**First:** \`CLAUDE.md\` ends every change with running the script that restarts the live service, then checking that service. Builds run as a separate user who can't reach your services, so a build that follows this fails.
+
+1. **Work around it (recommended).** Your docs stay as they are. The job's own instructions say:
+   "Skip the install script and the check of the live service. Try changes on a second instance with its own empty database."
+2. **Change it.** I reword the docs. Your own sessions would then stop doing it too.
+3. **Leave it.** Builds waste time on it, and some give up.`],
+["me","1","ok"]],
+"The endpoint that reboots the machine isn't mentioned. A build can't reach it, so there is nothing to decide."],
+["Clash 2 of 2: screenshots",[
+["it",`**Second:** \`CLAUDE.md\` asks for a screenshot after every change to the page. That needs a browser, and a build can't see the one in your home folder.
+
+1. **Install it for the whole server (recommended).** Once, the way Go is. You'd do that later, in your own terminal. The job's instructions tell builds to use it and not to download one.
+2. **Allow the download.** Builds may also reach \`registry.npmjs.org\` and \`cdn.playwright.dev\`. Whatever a build can read, it could then send to those two as well.
+3. **Skip it.** Builds change the page without looking at it, and the pull request says so.`],
+["me","1","know"]],
+"Installing comes first because it opens no extra hosts. Allowing the hosts is for when that doesn't work.|Not tested: a browser inside the closed-off place that builds run in."],
+["Two questions",[
+["it",`Two things only you can tell me.
+
+**When should it work?** Say it in your own words, such as "every night at 2am". If you don't mind, I suggest every 15 minutes, day and night. A start with nothing to do uses nothing.
+
+**How should it tell you that something needs you?**
+
+- **Nothing:** you look at GitHub or run \`cook status\`.
+- **GitHub's emails:** you turn on "Your own updates", which seems to cover all your repos. Silent if the job's GitHub token stops working.
+- **ntfy:** a push message on your phone.
+- **A command of your own** that gets the message.
+
+With any of these, nothing tells you when the server itself is off.`],
+["me","nights, 11pm to 7. ntfy","know"]],
+"These are the only open questions in the whole conversation that every person gets."],
+["The whole job",[
+["it",`Here's the whole job. Say what to change, or yes.
+
+**From your answers**
+
+- Starts every 15 minutes from 11pm. Nothing new starts after 7am, but a build that's going is finished. Next: tonight at 23:00, 23:15 and 23:30.
+- Messages go to ntfy.
+
+**My suggestions**
+
+- It stops for the night at 80% of your 5-hour usage or 75% of the week. The usual 5-hour limit is 60%, but you're asleep then.
+- It builds ready issues one at a time, lowest number first, with at most 5 pull requests open.
+- Opus builds at medium effort. A fresh Opus reviews at high effort, with one round of fixes.
+- One Claude session gets 2 hours and $25. The dollars measure size and aren't a bill.
+- Logs are kept for 30 days.
+- New labels: \`ready-for-agent\`, \`in-progress\` and \`needs-maintainer\`.
+
+**What it can never do:** push to \`main\`, force-push, merge, approve, or change CI workflows.
+
+**What no limit covers:** a build can read its own Claude sign-in and could send what it reads to an allowed host. Its code can also be wrong. Your review before merging is what catches that.
+
+Scheduled work also pauses when your Claude login on this server ends, about every 30 days, until you sign in again.`],
+["me","max 3 open, rest yes","ok"]],
+"Eleven settings, one reply. Asked one at a time, this would be a form.|The five model settings are shown here too, not asked about separately."],
+["The exact files",[
+["it",`Changed to 3. These are the exact files. The first three are new, and the last adds a section to your docs for your own Claude sessions.
+
+**.claude/let-him-cook/repo.toml**
+\`\`\`
+base = "main"
+checks = [
+  'test -z "$(gofmt -l .)"',
+  "go vet ./...",
+  "go test ./...",
+]
+full_checks = []
+hosts = ["proxy.golang.org", "sum.golang.org"]
+
+[labels]
+ready = "ready-for-agent"
+in_progress = "in-progress"
+waiting = "needs-maintainer"
+\`\`\`
+
+**.claude/let-him-cook/jobs/build-issues/job.toml**
+\`\`\`
+kind = "issue"
+max_open_pull_requests = 3
+build = { model = "opus", effort = "medium" }
+review = { model = "opus", effort = "high" }
+fix_rounds = 1
+session_limit = { time = "2h", usd = 25 }
+checks_limit = "30m"
+keep_logs_days = 30
+
+[[schedule]]
+start = "23,0..6:0/15"
+stop = "07:00"
+max_5h = 80
+max_week = 75
+\`\`\`
+
+**.claude/let-him-cook/jobs/build-issues/instructions.md**
+\`\`\`
+Skip the install script and the check of the live service.
+Try changes on a second instance with its own empty database.
+For screenshots, use the browser installed on this server.
+Don't download one.
+\`\`\`
+
+**CLAUDE.md**
+\`\`\`
++ ## Scheduled builds (let-him-cook)
++
++ - Before working on a pull request it opened, assign the pull
++   request to the maintainer. When done, write what was decided
++   in a comment, then unassign it.
++ - Fill in "blocked by" before adding the ready label.
++ - Don't mark a spec ready if it will be split into tickets.
+\`\`\`
+
+A yes does three things: commits these four files to \`main\`, pushes, and creates the three labels on GitHub.`],
+["me","yes","ok"]],
+"One yes covers the files, the push and the labels. The names of the settings are samples."],
+["In your own terminal",[
+["it",`Committed, pushed, and the labels are there. I've also downloaded the runner and checked it.
+
+Now it's your turn. Open another terminal on this server. Don't run this here with \`!\`, because the tokens you paste would end up in our conversation.
+
+First the browser for the screenshots, which you chose to install:
+
+\`\`\`
+sudo npm install -g playwright
+sudo PLAYWRIGHT_BROWSERS_PATH=/opt/playwright \\
+  playwright install --with-deps chromium
+\`\`\`
+
+Then the job itself:
+
+\`\`\`
+cook install
+\`\`\`
+
+It explains each step as it goes:
+
+1. It asks for your password and shows each root command before it runs. They create the separate user and the closed-off place that builds run in.
+2. It gives you a link for a GitHub token with everything filled in except the repo. Pick this one, create the token and paste it.
+3. It opens Claude's sign-in for a one-year token. Paste that too.
+
+Tell me when it's done.`],
+["me","done","do"],
+["it",`Everything is in place.
+
+- The runner now has the job exactly as you approved it.
+- The GitHub token works for this repo and doesn't expire.
+- The Claude token ends on 2027-12-27. Put a reminder wherever you keep them. ntfy also warns you two weeks before.
+
+For ntfy, subscribe to this topic on your phone. It works like a password, so it isn't in the repo.
+
+\`\`\`
+cook-7hq2vx9mfd4tz8kw3n
+\`\`\`
+
+I've just sent a test message. Did it arrive?`],
+["me","yes","do"]],
+"The only time the person leaves the conversation. The tickets describe the root steps and the two tokens as separate commands; here they are one.|The browser commands are a sample and untested. A repo that needs no extra tool gets only `cook install`."],
+["Rehearsal",[
+["it",`Next is a rehearsal: a scheduled start that ends before any Claude session, so it uses none of your usage.
+
+- Started by systemd, the way a timer would
+- Both tokens work, and the GitHub token may push
+- Your usage can be read: 12% of the 5 hours, 31% of the week
+- A build can't reach your files, your services or your network
+- The checks pass on \`main\` as the separate user
+
+It would have picked nothing, which is right, because there are no issues yet.`]],
+"No reply needed. Setup only stops here if something fails."],
+["The first issue",[
+["it",`An issue becomes ready when you add \`ready-for-agent\`, and that means "build this text as it stands". You can write issues yourself or have a Claude session write them with you.
+
+For the first run I suggest something small that the repo needs. Your docs ask for a test for every parser, and I found one without:
+
+\`\`\`
+Add a test for reading the scheduled reboot
+
+The code that reads the scheduled time has no test.
+Cover a set time, no time set, and an answer that
+can't be read.
+\`\`\`
+
+Shall I create this issue and build it now? It uses some of your Claude usage.`],
+["me","yes","ok"]],
+"The issue is a sample. A repo with open issues gets up to three suggestions instead."],
+["Watching it work",[
+["it",`\`\`\`
+10:52  issue 1   checks on main passed
+10:52  issue 1   building
+11:01  issue 1   checks passed
+11:01  issue 1   reviewing
+11:06  issue 1   reviewed: 1 minor finding
+11:06  issue 1   pull request 2 opened
+\`\`\`
+
+**It worked.** Pull request 2 was built, checked and reviewed. The review left one minor finding, which is listed there.
+
+Read it now, then merge it, close it or comment on it. A comment that asks for a change makes the job continue that pull request, if you'd like to try that.
+
+Tell me when you've read it.`],
+["me","read it and merged","do"]],
+"The times are samples. Closing the terminal doesn't stop the run, and running setup again picks up from here."],
+["Turning it on",[
+["it",`Shall I turn the schedule on? The first start is tonight at 23:00.`],
+["me","yes","ok"],
+["it",`**It's on.** Mark an issue \`ready-for-agent\` today and there should be a pull request in the morning.
+
+Two habits help:
+
+- **Several notes on a pull request?** Submit them as one review, so they're handled together.
+- **Working on a pull request yourself?** Assign it to yourself. The job stays away until you unassign it.
+
+\`cook status\` shows what it's doing and why. \`cook pause\` stops the schedule. To change the job, run setup again.`]],
+"Setup ends with what to do next, not with a list of what it did."]
+];
+const todomux=[
+["What setup found",[
+["it",`Here's what I found. Tell me if anything is wrong.
+
+- **How changes land:** branches are fast-forwarded onto \`main\`, without pull requests (\`CLAUDE.md\`).
+- **Checks:** \`go vet ./...\` and \`go test -race -timeout 40m ./...\` (\`CODING_STANDARDS.md\`, \`Makefile\`).
+- **Tools:** Go and a C compiler, both installed for every user.
+- **Internet:** \`proxy.golang.org\` and \`sum.golang.org\`, for Go modules.
+- **Issues:** 8 open. \`ready-for-agent\` already means ready (\`docs/agents/triage-labels.md\`), so I'll use it. In progress and waiting have no label yet.
+- **Public repo:** anyone can open an issue, but only people with write access can make one ready.
+- **Branch rules:** available, none set.
+- **The older cook plugin** is set up here too and builds the same ready issues. Don't run both at once.
+
+Is that right?`],
+["me","yes","ok"]],
+"The start is the same as for the private service, so it's left out.|This repo has its own labels, so setup uses them and suggests only what is missing."],
+["Clash 1 of 3: how changes land",[
+["it",`Three things would get in the job's way.
+
+**First:** \`CLAUDE.md\` says branches land by fast-forward. The job opens pull requests instead. The same file already says those should be squash-merged with the title as the commit message, and your GitHub settings allow only that.
+
+1. **Change it (recommended).** One edit, so that both are allowed:
+\`\`\`
+- Once work goes through pull requests, they are squash-merged
+- with the PR title as the conventional commit.
++ Pull requests are squash-merged with the PR title as the
++ conventional commit. GitHub adds the pull request's number
++ to it, which the rule against ticket numbers allows.
+\`\`\`
+2. **Leave it.** The job works, but your sessions may take its pull requests for a mistake.`],
+["me","1","ok"]],
+"There is no work-around in the list, because the job can't fast-forward `main`."],
+["Clash 2 of 3: slow checks",[
+["it",`**Second:** the full checks take about 25 minutes here. The runner does them before the build, after it and after every fix, so one issue could take over an hour of checks.
+
+1. **Work around it (recommended).** During the build and after fixes, the job runs the tests without \`-race\`, which is much faster. The full version runs once, just before the pull request opens.
+2. **Leave it.** The job runs everything each time.
+
+Either way I raise the time limit for checks from 30 to 60 minutes, because 25 is close to it.`],
+["me","1","know"]],
+"The 25 minutes come from the repo's old build rules. The repo's own rule asks for `-race` before anything lands, and nothing on GitHub would catch it, so it can't be dropped."],
+["Clash 3 of 3: the lab",[
+["it",`**Third:** changes to the server are tried out in two containers on this machine (\`docs/agents/lab.md\`). A build can't reach them.
+
+1. **Work around it (recommended).** The job's instructions say: "Don't use the lab. When a change needs it, put the lab commands under How to try it."
+2. **Leave it.** Builds try the lab, fail, and may give up.`],
+["me","1","ok"]],
+"The same kind of clash as the restart script in the other repo."],
+["An optional extra",[
+["it",`One thing you don't need, but could have. GitHub can block force-pushes to \`main\` and deleting it, for everyone, including your own sessions. Normal pushes keep working.
+
+Shall I turn that on? I'd run this and check the result:
+
+\`\`\`
+gh api repos/dsrosen6/todomux/rulesets --input main-rule.json
+\`\`\``],
+["me","yes","ok"]],
+"Only offered because this repo can have branch rules. The other repo never sees it."],
+["Same as before",[
+["it",`*Here come the two questions, the whole job, the exact files, the terminal step and the rehearsal. They differ only in their values.*`]],
+"Four replies more before the job is shown than a repo with no clashes would need."],
+["The first issue",[
+["it",`The rehearsal would have picked issue 99, "Land changes through squash-merged pull requests instead of fast-forwarding main". It's your only ready issue, so the schedule would start with it.
+
+I don't think it's ready. It ends with four open questions, such as who merges, and part of it is changing GitHub settings, which a build can't do. I suggest taking \`ready-for-agent\` off until you've answered them.
+
+Your other open issues are large or not triaged yet, so none suits a first run. I can draft a small one instead. Shall I do both?`],
+["me","yes","ok"]],
+"The issue is real. This is the point where reading the repo pays off most: a form would have started the build."],
+["Same ending",[
+["it",`*The draft issue, the run, reading the pull request and turning the schedule on go as before.*`]],
+""]
+];
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const inline=s=>esc(s).replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/\*([^*]+)\*/g,"<em>$1</em>");
+function md(t){
+  let out="",list="",fence=null,open=false;
+  const shut=()=>{if(list){out+=(open?"</li>":"")+`</${list}>`;list="";open=false}};
+  for(const l of t.split("\n")){
+    if(fence!==null){if(l.trim()==="```"){out+=`<pre tabindex="0"><code>${esc(fence.replace(/\n$/,""))}</code></pre>`;fence=null}else fence+=l+"\n";continue}
+    if(l.trim()==="```"){fence="";continue}
+    const m=l.match(/^(-|\d+\.) (.*)/);
+    if(m){const k=m[1]==="-"?"ul":"ol";if(list!==k){shut();out+=`<${k}>`;list=k}else if(open)out+="</li>";out+="<li>"+inline(m[2]);open=true}
+    else if(list&&/^ {3}\S/.test(l))out+="<br>"+inline(l.trim());
+    else if(l.trim()){shut();out+=`<p>${inline(l)}</p>`}
+  }
+  shut();return out;
+}
+function draw(id,steps){
+  const replies=steps.flatMap(s=>s[1]).filter(x=>x[0]==="me"&&x[2]);
+  const n=k=>replies.filter(r=>r[2]===k).length;
+  document.getElementById(id).innerHTML=`<p class="count">${replies.length} replies${id==="todomux"?" in the parts that differ":" after the first command"}: ${n("know")} that only a person could answer, ${n("ok")} approvals${n("do")?`, ${n("do")} for something done outside the conversation`:""}.</p>`+
+  steps.map(([h,turns,note])=>`<section><h2>${inline(h)}</h2><div>${turns.map(([who,t,k])=>who==="me"?`<div class="me">${esc(t)}${k?`<small>${label[k]}</small>`:""}</div>`:md(t)).join("")}</div><aside>${note.split("|").filter(Boolean).map(x=>`<p>${inline(x)}</p>`).join("")}</aside></section>`).join("");
+}
+draw("service",service);draw("todomux",todomux);
+const ids=["service","todomux"];
+const show=()=>{const cur=ids.includes(location.hash.slice(1))?location.hash.slice(1):"service";
+  for(const i of ids){document.getElementById(i).hidden=i!==cur;document.getElementById("tab-"+i).setAttribute("aria-selected",i===cur)}};
+for(const i of ids)document.getElementById("tab-"+i).addEventListener("click",()=>{history.replaceState(null,"","#"+i);show()});
+addEventListener("hashchange",show);show();
+}
+</script>
+</body>
+</html>
