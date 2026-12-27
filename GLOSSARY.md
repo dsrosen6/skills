@@ -32,6 +32,10 @@ _Avoid_: Installed job, deployed job, cache
 The shared program that carries out a job. It is the same for every repo, and it is not a Claude session.
 _Avoid_: Driver, orchestrator, daemon
 
+**Clash**:
+A rule, setting or habit of a repo that would make a job fail or do the wrong thing, or that would undo its work. A person decides whether to change it, work around it or leave it.
+_Avoid_: Finding (the reviewer's), conflict (a git conflict), problem
+
 **Finding**:
 One thing the reviewer says is wrong with built work, marked must fix or minor. Only a must-fix finding sends the work back.
 _Avoid_: Comment, issue (a GitHub issue), nit
