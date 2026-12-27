@@ -56,6 +56,14 @@ _Avoid_: Run, batch, pass, tick
 One run that continues a pull request the runner has already opened, because a maintainer commented, it has a conflict, or a person started it.
 _Avoid_: Fix round (which happens within a run), rework, revision
 
+**Trial run**:
+The first run of a new job, started by hand and watched, before a person turns the schedule on. It proves that the job works, not that the code it built is good.
+_Avoid_: Test run, dry run (it opens a real pull request), rehearsal
+
+**Rehearsal**:
+A scheduled start that ends before any Claude session, to show that the job could work and what it would pick.
+_Avoid_: Trial run (which builds something), dry run, preflight
+
 **Unfinished work**:
 Changes a run made that never reached a pull request, because the run failed, was cancelled or gave up. They exist only on the server.
 _Avoid_: Leftovers, failed build (only one kind), draft
