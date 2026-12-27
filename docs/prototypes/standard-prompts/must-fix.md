@@ -1,0 +1,2 @@
+- **Must fix:** part of the request is missing or done wrong, a bug, a security problem, a rule of the repo broken, or a test weakened to get a pass.
+- **Minor:** anything else worth saying.

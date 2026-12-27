@@ -1,0 +1,5 @@
+{"type":"object","additionalProperties":false,"required":["asked","findings","decisions","skipped"],"properties":{
+"asked":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["point","where"],"properties":{"point":{"type":"string"},"where":{"type":"string"}}}},
+"findings":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["severity","where","problem"],"properties":{"severity":{"enum":["must fix","minor"]},"where":{"type":"string"},"problem":{"type":"string"}}}},
+"earlier":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["number","result","note"],"properties":{"number":{"type":"integer"},"result":{"enum":["fixed","open","dropped"]},"note":{"type":"string"}}}},
+"decisions":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["text"],"properties":{"text":{"type":"string"},"choice":{"type":"integer"}}}},"skipped":{"type":"array","items":{"type":"string"}}}}

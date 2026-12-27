@@ -1,0 +1,7 @@
+{"type":"object","additionalProperties":false,"required":["outcome","title","decisions","choices","how_to_try","missing","skipped"],"properties":{
+"outcome":{"enum":["built","question","blocked"]},"title":{"type":"string"},
+"decisions":{"type":"array","items":{"type":"string"}},"choices":{"type":"array","items":{"type":"string"}},
+"how_to_try":{"type":"string"},"missing":{"type":"array","items":{"type":"string"}},"skipped":{"type":"array","items":{"type":"string"}},
+"question":{"type":"string"},"blocked_by":{"type":"integer"},"reply":{"type":"string"},
+"findings":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["number","result","note"],"properties":{"number":{"type":"integer"},"result":{"enum":["fixed","rejected","left"]},"note":{"type":"string"}}}},
+"settled":{"type":"array","items":{"type":"integer"}}}}
