@@ -61,7 +61,7 @@ The first run of a new job, started by hand and watched, before a person turns t
 _Avoid_: Test run, dry run (it opens a real pull request), rehearsal
 
 **Rehearsal**:
-A scheduled start that ends before any real Claude session, to show that the job could work and what it would pick.
+A scheduled start that ends before any issue or pull request is worked on, to show that the job could work and what it would pick. Its only real Claude session is a very short one that reads usage.
 _Avoid_: Trial run (which builds something), dry run, preflight
 
 **Stand-in session**:
