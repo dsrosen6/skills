@@ -1,9 +1,0 @@
-{
-  "name": "cook",
-  "description": "Build ready issues unattended: /cook:let-him-cook plans the run and starts a runner that builds one issue a fresh session, each in its own worktree, and lands what passes the repo's check on a cook branch for the maintainer to review. /cook:setup writes a repo's config for it.",
-  "license": "MIT",
-  "author": {
-    "name": "Danny Rosenthal",
-    "url": "https://github.com/dsrosen6"
-  }
-}
