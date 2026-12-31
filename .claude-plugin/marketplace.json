@@ -7,6 +7,15 @@
   },
   "plugins": [
     {
+      "name": "let-him-cook",
+      "description": "Builds ready issues on a schedule, on your own Linux server, and opens a reviewed pull request for each. /let-him-cook:setup prepares a repo for it.",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/dsrosen6/let-him-cook.git",
+        "ref": "release"
+      }
+    },
+    {
       "name": "cook",
       "description": "Build ready issues unattended: a skill plans the run, a runner builds one issue a fresh session, each in its own worktree, and lands what passes the repo's check on a cook branch for the maintainer to review.",
       "source": "./plugins/cook"
