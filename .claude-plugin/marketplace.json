@@ -7,15 +7,6 @@
   },
   "plugins": [
     {
-      "name": "let-him-cook",
-      "description": "Builds ready issues on a schedule, on your own Linux server, and opens a reviewed pull request for each. /let-him-cook:setup prepares a repo for it.",
-      "source": {
-        "source": "url",
-        "url": "https://github.com/dsrosen6/let-him-cook.git",
-        "ref": "release"
-      }
-    },
-    {
       "name": "ask",
       "description": "Marks a message as a question for discussion only: Claude answers it, reading whatever it needs, and changes nothing and starts no work as a result.",
       "source": "./plugins/ask"
